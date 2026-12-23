@@ -34,8 +34,6 @@ Class imbalance in the income column
 
 Distributions of features like age and hours-per-week
 
-Correlation between features and income
-
 Categorical feature value counts
 
 Visualizations used:
@@ -49,6 +47,8 @@ Preprocessing Steps:
 Replaced missing values (?) with np.nan
 
 Dropped rows with missing values (can be replaced with imputation)
+
+Dropped `fnlwgt`, the census sampling weight, which is not a trait of the person
 
 Label-encoded the target variable
 
@@ -64,11 +64,11 @@ RandomForestClassifier from sklearn.ensemble
 Performance (on test set):
 
 Metric	<=50K	>50K
-Precision	0.88	0.72
-Recall	0.92	0.62
-F1-score	0.90	0.66
+Precision	0.88	0.70
+Recall	0.91	0.62
+F1-score	0.90	0.65
 
-Overall Accuracy: 85%
+Overall Accuracy: 84%
 Macro Avg F1-score: 78%
 
 The model performs well overall, especially for the majority class. However, it struggles more with correctly identifying high-income individuals.
